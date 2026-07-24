@@ -1,0 +1,6 @@
+{
+  "name": "JUBNAZ Organic Global Market Ltd",
+  "description": "Official website for JUBNAZ Organic Global Market Ltd - Premium organic agricultural products, cashew nuts, palm kernel produce, and organic commodity export from FCT Abuja, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

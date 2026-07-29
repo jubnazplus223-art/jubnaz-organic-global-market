@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, Phone, Mail, Globe, Search, ArrowRight } from 'lucide-react';
+import { Menu, X, Sun, Moon, Phone, Mail, Globe, Search, ArrowRight, CreditCard } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 
 interface HeaderProps {
@@ -10,6 +10,7 @@ interface HeaderProps {
   currency: 'USD' | 'NGN';
   setCurrency: (curr: 'USD' | 'NGN') => void;
   onOpenQuoteModal: (commodity?: string) => void;
+  onOpenPaymentModal: () => void;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
 }
@@ -22,6 +23,7 @@ export const Header: React.FC<HeaderProps> = ({
   currency,
   setCurrency,
   onOpenQuoteModal,
+  onOpenPaymentModal,
   searchQuery,
   setSearchQuery
 }) => {
@@ -207,6 +209,15 @@ export const Header: React.FC<HeaderProps> = ({
               )}
             </div>
 
+            {/* Make Payment / Pay Invoice Button */}
+            <button
+              onClick={() => onOpenPaymentModal()}
+              className="bg-slate-800 hover:bg-slate-700 text-[#C5A021] border border-[#C5A021]/60 px-4 py-2.5 rounded-full font-extrabold text-xs sm:text-sm uppercase tracking-wide transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer"
+            >
+              <CreditCard className="w-4 h-4 text-[#C5A021]" />
+              <span>Pay Invoice</span>
+            </button>
+
             {/* Request a Quote Button */}
             <button
               onClick={() => onOpenQuoteModal()}
@@ -220,8 +231,15 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Mobile Menu Hamburger Button */}
           <div className="flex lg:hidden items-center gap-2">
             <button
+              onClick={() => onOpenPaymentModal()}
+              className="bg-slate-800 text-[#C5A021] border border-[#C5A021]/50 px-2.5 py-1.5 rounded-lg font-extrabold text-[11px] cursor-pointer shadow-sm active:scale-95 transition-transform flex items-center gap-1"
+            >
+              <CreditCard className="w-3.5 h-3.5" />
+              <span>Pay</span>
+            </button>
+            <button
               onClick={() => onOpenQuoteModal()}
-              className="bg-[#C5A021] text-[#0A1931] px-3 py-2 rounded-lg font-extrabold text-xs sm:hidden cursor-pointer shadow-sm active:scale-95 transition-transform"
+              className="bg-[#C5A021] text-[#0A1931] px-3 py-1.5 rounded-lg font-extrabold text-[11px] cursor-pointer shadow-sm active:scale-95 transition-transform"
             >
               Quote
             </button>

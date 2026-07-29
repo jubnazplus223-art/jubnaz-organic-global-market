@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { QuoteRequestData } from '../types';
 import { PRODUCTS_LIST } from '../data/companyData';
+import { DESTINATION_COUNTRIES_DATA, getPortsForCountry } from '../data/portsData';
 import { sendQuoteRequest } from '../services/emailService';
-import { X, Calculator, Ship, CheckCircle2, AlertCircle, Send, Package } from 'lucide-react';
+import { X, Calculator, Ship, CheckCircle2, AlertCircle, Send, Package, Globe, Anchor } from 'lucide-react';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -19,6 +20,12 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 }) => {
   if (!isOpen) return null;
 
+  const defaultCountry = DESTINATION_COUNTRIES_DATA.find(c => c.country === 'India') || DESTINATION_COUNTRIES_DATA[0];
+
+  const [selectedCountryName, setSelectedCountryName] = useState<string>(defaultCountry.country);
+  const [customCountryInput, setCustomCountryInput] = useState<string>('');
+  const [customPortInput, setCustomPortInput] = useState<string>('');
+
   const [formData, setFormData] = useState<QuoteRequestData>({
     fullName: '',
     companyName: '',
@@ -26,8 +33,8 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
     phone: '',
     commodity: preselectedCommodity || 'Raw Cashew Nuts (RCN)',
     quantityMetricTons: 18,
-    destinationCountry: 'China',
-    destinationPort: 'Qingdao Port',
+    destinationCountry: defaultCountry.country,
+    destinationPort: defaultCountry.ports[0],
     packagingPreference: '80kg Jute Export Bags',
     additionalNotes: ''
   });
@@ -42,6 +49,49 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
     'Palm Kernel Cake (PKC)',
     'General Agricultural Export Inquiry'
   ];
+
+  // Get current country object and ports list
+  const currentCountryObj = DESTINATION_COUNTRIES_DATA.find(c => c.country === selectedCountryName) || DESTINATION_COUNTRIES_DATA[DESTINATION_COUNTRIES_DATA.length - 1];
+  const availablePorts = currentCountryObj ? currentCountryObj.ports : ['Specify Custom Port'];
+
+  // Handler when Destination Country changes
+  const handleCountryChange = (newCountry: string) => {
+    setSelectedCountryName(newCountry);
+
+    if (newCountry === 'Other / Custom Country') {
+      const finalCountry = customCountryInput.trim() || 'Custom Country';
+      const finalPort = customPortInput.trim() || 'Custom Port';
+      setFormData(prev => ({
+        ...prev,
+        destinationCountry: finalCountry,
+        destinationPort: finalPort
+      }));
+    } else {
+      const ports = getPortsForCountry(newCountry);
+      const autoSelectedPort = ports[0] || 'Specify Custom Port';
+      setFormData(prev => ({
+        ...prev,
+        destinationCountry: newCountry,
+        destinationPort: autoSelectedPort
+      }));
+    }
+  };
+
+  // Handler when Destination Seaport dropdown changes
+  const handlePortChange = (newPort: string) => {
+    if (newPort === 'Specify Custom Port') {
+      const finalPort = customPortInput.trim() || 'Custom Port';
+      setFormData(prev => ({
+        ...prev,
+        destinationPort: finalPort
+      }));
+    } else {
+      setFormData(prev => ({
+        ...prev,
+        destinationPort: newPort
+      }));
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -219,35 +269,115 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-400 mb-1">
-                  Destination Country
-                </label>
-                <input
-                  type="text"
-                  value={formData.destinationCountry}
-                  onChange={(e) => setFormData({ ...formData, destinationCountry: e.target.value })}
-                  placeholder="e.g. India, Vietnam, Netherlands, USA"
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none focus:ring-2 focus:ring-[#C5A021] ${
-                    isDarkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
-                  }`}
-                />
+            <div className="space-y-3 p-3.5 sm:p-4 bg-slate-500/5 rounded-2xl border border-slate-700/40">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-black uppercase text-[#C5A021] flex items-center gap-1.5">
+                  <Globe className="w-4 h-4 text-[#C5A021]" />
+                  <span>Shipment Destination & Port Selection</span>
+                </span>
+                <span className="text-[10px] font-semibold text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded-full border border-slate-700">
+                  Auto-synced Seaports
+                </span>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-400 mb-1">
-                  Destination Seaport
-                </label>
-                <input
-                  type="text"
-                  value={formData.destinationPort}
-                  onChange={(e) => setFormData({ ...formData, destinationPort: e.target.value })}
-                  placeholder="e.g. Haiphong, Ho Chi Minh, Rotterdam"
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none focus:ring-2 focus:ring-[#C5A021] ${
-                    isDarkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
-                  }`}
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Destination Country Selection */}
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-400 mb-1 flex items-center justify-between">
+                    <span>Destination Country *</span>
+                    <span className="text-[10px] text-slate-500 lowercase font-normal">select country</span>
+                  </label>
+                  <select
+                    value={selectedCountryName}
+                    onChange={(e) => handleCountryChange(e.target.value)}
+                    className={`w-full px-3.5 py-2.5 rounded-xl text-sm border font-medium focus:outline-none focus:ring-2 focus:ring-[#C5A021] cursor-pointer ${
+                      isDarkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
+                    }`}
+                  >
+                    {DESTINATION_COUNTRIES_DATA.map((item, idx) => (
+                      <option key={idx} value={item.country}>
+                        {item.flag} {item.country}
+                      </option>
+                    ))}
+                  </select>
+
+                  {/* If Other Country is selected, show custom text input */}
+                  {selectedCountryName === 'Other / Custom Country' && (
+                    <input
+                      type="text"
+                      value={customCountryInput}
+                      onChange={(e) => {
+                        setCustomCountryInput(e.target.value);
+                        setFormData(prev => ({
+                          ...prev,
+                          destinationCountry: e.target.value || 'Custom Country'
+                        }));
+                      }}
+                      placeholder="Enter destination country name..."
+                      className={`mt-2 w-full px-3.5 py-2 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-[#C5A021] ${
+                        isDarkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
+                      }`}
+                      required
+                    />
+                  )}
+                </div>
+
+                {/* Destination Seaport Selection */}
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-400 mb-1 flex items-center justify-between">
+                    <span>Destination Seaport *</span>
+                    <span className="text-[10px] text-emerald-400 font-bold lowercase">auto-updated</span>
+                  </label>
+                  <select
+                    value={
+                      availablePorts.includes(formData.destinationPort)
+                        ? formData.destinationPort
+                        : 'Specify Custom Port'
+                    }
+                    onChange={(e) => handlePortChange(e.target.value)}
+                    className={`w-full px-3.5 py-2.5 rounded-xl text-sm border font-medium focus:outline-none focus:ring-2 focus:ring-[#C5A021] cursor-pointer ${
+                      isDarkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
+                    }`}
+                  >
+                    {availablePorts.map((port, idx) => (
+                      <option key={idx} value={port}>
+                        🚢 {port}
+                      </option>
+                    ))}
+                  </select>
+
+                  {/* If custom seaport option is selected */}
+                  {(formData.destinationPort === 'Specify Custom Port' ||
+                    (!availablePorts.includes(formData.destinationPort) && selectedCountryName === 'Other / Custom Country')) && (
+                    <input
+                      type="text"
+                      value={customPortInput}
+                      onChange={(e) => {
+                        setCustomPortInput(e.target.value);
+                        setFormData(prev => ({
+                          ...prev,
+                          destinationPort: e.target.value || 'Custom Sea Port'
+                        }));
+                      }}
+                      placeholder="Enter specific sea port name..."
+                      className={`mt-2 w-full px-3.5 py-2 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-[#C5A021] ${
+                        isDarkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
+                      }`}
+                      required
+                    />
+                  )}
+                </div>
+              </div>
+
+              {/* Route Summary Badge */}
+              <div className="flex items-center gap-2 text-xs font-medium text-slate-400 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
+                <Anchor className="w-3.5 h-3.5 text-[#C5A021] shrink-0" />
+                <span className="truncate">
+                  Export Route: <strong className="text-white">FCT Abuja / Lagos (Nigeria)</strong> ➔{' '}
+                  <strong className="text-[#C5A021]">
+                    {formData.destinationCountry} ({formData.destinationPort})
+                  </strong>
+                </span>
               </div>
             </div>
 

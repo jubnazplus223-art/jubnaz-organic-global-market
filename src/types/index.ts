@@ -64,3 +64,27 @@ export interface QuoteRequestData {
   packagingPreference: string;
   additionalNotes: string;
 }
+
+export type PaymentMethod = 'bank_transfer_auto' | 'bank_transfer_manual' | 'online_card' | 'crypto_usdt' | 'swift_lc';
+
+export interface PaymentTransaction {
+  id: string;
+  reference: string;
+  quoteRef?: string;
+  customerName: string;
+  customerEmail: string;
+  amount: number;
+  currency: 'USD' | 'NGN';
+  method: PaymentMethod;
+  status: 'pending' | 'success' | 'failed' | 'processing';
+  createdAt: string;
+  commodityName?: string;
+  virtualAccount?: {
+    bankName: string;
+    accountNumber: string;
+    accountName: string;
+    expiresInMinutes: number;
+  };
+  proofFileUrl?: string;
+}
+

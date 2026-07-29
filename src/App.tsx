@@ -12,6 +12,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { QuoteModal } from './components/QuoteModal';
 import { ProductDetailModal } from './components/ProductDetailModal';
+import { PaymentModal } from './components/PaymentModal';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Product } from './types';
@@ -25,6 +26,7 @@ export default function App() {
   
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState<boolean>(false);
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState<boolean>(false);
   const [quoteCommodity, setQuoteCommodity] = useState<string | undefined>(undefined);
   
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -78,6 +80,7 @@ export default function App() {
         currency={currency}
         setCurrency={setCurrency}
         onOpenQuoteModal={handleOpenQuoteModal}
+        onOpenPaymentModal={() => setIsPaymentModalOpen(true)}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
       />
@@ -152,6 +155,14 @@ export default function App() {
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
         onOpenQuoteModal={handleOpenQuoteModal}
+        isDarkMode={isDarkMode}
+      />
+
+      <PaymentModal
+        isOpen={isPaymentModalOpen}
+        onClose={() => setIsPaymentModalOpen(false)}
+        currency={currency}
+        setCurrency={setCurrency}
         isDarkMode={isDarkMode}
       />
     </div>

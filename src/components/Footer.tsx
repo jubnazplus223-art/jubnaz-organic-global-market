@@ -1,6 +1,7 @@
 import React from 'react';
 import { COMPANY_INFO, SERVICES_LIST } from '../data/companyData';
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface FooterProps {
   onNavigateSection: (sectionId: string) => void;
@@ -111,9 +112,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection, onOpenQuoteMo
                 <span>{COMPANY_INFO.location} • {COMPANY_INFO.address}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C5A021] shrink-0" />
-                <a href={`tel:${COMPANY_INFO.phone}`} className="hover:text-[#C5A021]">
-                  {COMPANY_INFO.phone}
+                <WhatsAppIcon className="w-4 h-4 text-emerald-400 shrink-0" />
+                <a
+                  href={COMPANY_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-emerald-400 font-bold flex items-center gap-1.5 transition-colors"
+                >
+                  <span>{COMPANY_INFO.phone}</span>
+                  <span className="text-[10px] text-emerald-400 border border-emerald-500/30 px-1 rounded">WhatsApp</span>
                 </a>
               </div>
               <div className="flex items-center gap-2.5">

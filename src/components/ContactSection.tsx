@@ -3,6 +3,7 @@ import { COMPANY_INFO } from '../data/companyData';
 import { ContactFormData } from '../types';
 import { sendContactMessage } from '../services/emailService';
 import { MapPin, Phone, Mail, Clock, Send, RotateCcw, CheckCircle2, AlertCircle, Building, MessageSquare } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface ContactSectionProps {
   isDarkMode: boolean;
@@ -122,13 +123,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isDarkMode }) =>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <Phone className="w-5 h-5 text-[#C5A021] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold text-slate-300 block">Phone & WhatsApp</span>
-                    <a href={`tel:${COMPANY_INFO.phone}`} className="text-white hover:text-[#C5A021] font-bold block mt-0.5">
-                      {COMPANY_INFO.phone}
+                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                  <div className="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                    <WhatsAppIcon className="w-5 h-5 text-emerald-400" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-slate-300 block">Direct Mobile & WhatsApp</span>
+                      <span className="bg-emerald-500/20 text-emerald-400 text-[10px] font-black px-2 py-0.5 rounded-full border border-emerald-500/30">
+                        Online
+                      </span>
+                    </div>
+                    <a
+                      href={COMPANY_INFO.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#C5A021] hover:text-emerald-400 font-extrabold text-base block mt-0.5 transition-colors flex items-center gap-1.5"
+                    >
+                      <span>{COMPANY_INFO.phone}</span>
+                      <span className="text-xs text-slate-400 font-normal">(Click to chat)</span>
                     </a>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Direct WhatsApp trade desk line available 24/7 for export orders & inquiries.
+                    </p>
                   </div>
                 </div>
 

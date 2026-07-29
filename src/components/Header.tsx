@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Sun, Moon, Phone, Mail, Globe, Search, ArrowRight, CreditCard } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HeaderProps {
   activeSection: string;
@@ -66,9 +67,18 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="bg-[#040D1A] text-slate-300 text-xs py-2 px-3 sm:px-6 border-b border-slate-800/80">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
           <div className="flex items-center gap-3 sm:gap-6 text-[11px] sm:text-xs">
-            <a href={`tel:${COMPANY_INFO.phone}`} className="flex items-center gap-1.5 hover:text-[#C5A021] transition-colors font-semibold">
-              <Phone className="w-3.5 h-3.5 text-[#C5A021] shrink-0" />
+            <a
+              href={COMPANY_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors font-bold group"
+              title="Click to open WhatsApp chat with +234 9166 806 226"
+            >
+              <WhatsAppIcon className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform shrink-0" />
               <span>{COMPANY_INFO.phone}</span>
+              <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wide">
+                WhatsApp
+              </span>
             </a>
             <a href={`mailto:${COMPANY_INFO.email}`} className="hidden md:flex items-center gap-1.5 hover:text-[#C5A021] transition-colors">
               <Mail className="w-3.5 h-3.5 text-[#C5A021] shrink-0" />
@@ -341,9 +351,22 @@ export const Header: React.FC<HeaderProps> = ({
                 <ArrowRight className="w-4 h-4" />
               </button>
 
+              <a
+                href={COMPANY_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3 rounded-xl uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-lg transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-white" />
+                <span>Chat on WhatsApp ({COMPANY_INFO.phone})</span>
+              </a>
+
               <div className="text-xs text-slate-400 text-center pt-2 space-y-1">
                 <p>📍 {COMPANY_INFO.location}</p>
-                <p className="text-[#C5A021] font-semibold">📞 {COMPANY_INFO.phone}</p>
+                <a href={COMPANY_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-400 font-bold hover:underline inline-flex items-center gap-1">
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
+                  <span>{COMPANY_INFO.phone}</span>
+                </a>
               </div>
             </div>
           </div>

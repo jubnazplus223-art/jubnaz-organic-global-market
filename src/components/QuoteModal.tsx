@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { QuoteRequestData } from '../types';
-import { PRODUCTS_LIST } from '../data/companyData';
+import { PRODUCTS_LIST, COMPANY_INFO } from '../data/companyData';
 import { DESTINATION_COUNTRIES_DATA, getPortsForCountry } from '../data/portsData';
 import { sendQuoteRequest } from '../services/emailService';
 import { X, Calculator, Ship, CheckCircle2, AlertCircle, Send, Package, Globe, Anchor } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -396,21 +397,33 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               />
             </div>
 
-            <div className="pt-3 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3">
-              <button
-                type="button"
-                onClick={onClose}
-                className="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-700 text-xs font-bold uppercase cursor-pointer"
+            <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
+              <a
+                href={COMPANY_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-3 rounded-xl uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
               >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full sm:w-auto bg-[#C5A021] text-[#0A1931] hover:bg-[#D4AF28] px-7 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer"
-              >
-                {isSubmitting ? 'Calculating...' : 'Submit Quotation Request'}
-              </button>
+                <WhatsAppIcon className="w-4 h-4 text-white" />
+                <span>Instant WhatsApp Quote ({COMPANY_INFO.phone})</span>
+              </a>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="px-4 py-3 rounded-xl border border-slate-700 text-xs font-bold uppercase cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="bg-[#C5A021] text-[#0A1931] hover:bg-[#D4AF28] px-6 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  {isSubmitting ? 'Calculating...' : 'Submit Quotation Request'}
+                </button>
+              </div>
             </div>
 
           </form>
